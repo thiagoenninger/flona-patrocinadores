@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.review/
+preview.log
+.impeccable/review/
+.impeccable/config.local.json
+screenshots/
+source/
+.impeccable/

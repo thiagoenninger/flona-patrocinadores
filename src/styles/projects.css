@@ -1,0 +1,107 @@
+/* ═════ 04 — TRÊS PROJETOS (quadro no padrão do seletor de cotas da referência) ═════ */
+.sp { position: relative; background: var(--grafite); color: var(--marfim); padding: 14vh var(--pad) 12vh; }
+.sp__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.2rem clamp(32px, 6vw, 110px); align-items: end; }
+.sp__head .kicker { grid-column: 1 / -1; margin-bottom: 0; }
+.sp__head .t-chapter { margin: 0; }
+.sp__head .body-text { max-width: 36ch; opacity: 0.8; padding-bottom: 0.5em; }
+
+.sp__board { margin-top: 8vh; }
+
+/* Seletor: tipografia + filetes; fica visível sob o cabeçalho enquanto se explora o projeto */
+.sp__selector {
+  position: sticky; top: var(--header-h); z-index: 20;
+  margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad);
+  background: rgba(32, 39, 34, 0.9);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15);
+  border-top: 1px solid rgba(247, 243, 234, 0.16); border-bottom: 1px solid rgba(247, 243, 234, 0.16);
+}
+.sp__tiers { display: flex; gap: clamp(26px, 4.4vw, 72px); overflow-x: auto; scrollbar-width: none; }
+.sp__tiers::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative; flex: none; display: flex; align-items: baseline; gap: 0.8em; min-height: 44px; padding: 20px 0;
+  font: 700 clamp(13px, 1.1vw, 16px) / 1 var(--font-title); letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--marfim); opacity: 0.55; transition: opacity 0.3s ease;
+}
+.tab i { font-style: normal; font-weight: 600; font-size: 0.72em; letter-spacing: 0.16em; color: var(--terracota-claro); }
+.tab::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--terracota);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tab:hover { opacity: 0.85; }
+.tab[data-on='true'] { opacity: 1; }
+.tab[data-on='true']::after { transform: scaleX(1); }
+
+/* Cada espaço: ficha + fotografia. Empilhados por padrão (celular, movimento reduzido, sem JS). */
+.sp__item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 110px); padding-top: 9vh; align-items: start; }
+.sp__item > * { min-width: 0; }
+.sp__id .kicker { margin-bottom: 1.2rem; }
+.sp__name { font-size: clamp(46px, min(6.4vw, 12vh), 112px); margin-bottom: 1.4rem; }
+.sp__desc { max-width: 34ch; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.6; opacity: 0.85; }
+
+/* Ficha: filetes finos, valores tabulares — o investimento é informação, não preço */
+.sp__list { margin: 2.2rem 0 0; border-top: 1px solid rgba(247, 243, 234, 0.16); }
+.sp__list div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(247, 243, 234, 0.16); }
+.sp__label { font: 600 11px / 1.4 var(--font-title); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; }
+.sp__value { margin: 0; text-align: right; font: 600 clamp(15px, 1.15vw, 18px) / 1.3 var(--font-title); letter-spacing: 0.02em; color: var(--areia); }
+.sp__value--num { color: var(--marfim); }
+.sp__interest { margin-top: 2.2rem; }
+
+.sp__fig { position: relative; margin: 0; aspect-ratio: 3 / 2; background: #010101; overflow: hidden; }
+.sp__fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sp__fig figcaption {
+  position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; font: 700 10px / 1 var(--font-title); letter-spacing: 0.18em;
+  text-transform: uppercase; background: var(--terracota-btn); color: var(--branco);
+}
+
+/* Incentivo fiscal — vale para os três projetos */
+.sp__fiscal {
+  margin-top: 10vh; padding: 6vh 0; border-top: 1px solid rgba(247, 243, 234, 0.16); border-bottom: 1px solid rgba(247, 243, 234, 0.16);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 90px);
+}
+.sp__fiscal .kicker { margin-bottom: 1rem; }
+.sp__fiscal .t-sub { font-weight: 300; }
+.sp__fiscal-text { font: 400 clamp(16px, 1.3vw, 20px) / 1.5 var(--font-title); max-width: 34em; }
+.sp__fiscal-note { margin-top: 1rem; max-width: 46em; font-size: 14px; line-height: 1.55; opacity: 0.75; }
+
+
+@media (max-width: 1100px) {
+  .sp__item { grid-template-columns: 1fr; gap: 32px; }
+  .sp__fig { order: -1; }
+  .sp__fiscal { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .sp { padding: 10vh var(--pad) 9vh; }
+  .sp__head { grid-template-columns: 1fr; }
+  .sp__board { margin-top: 6vh; }
+  .sp__item { padding-top: 5vh; }
+  .sp__item + .sp__item { margin-top: 6vh; padding-top: 6vh; border-top: 1px solid rgba(247, 243, 234, 0.16); }
+  .sp__name { font-size: clamp(40px, 12vw, 60px); }
+  .tab { letter-spacing: 0.12em; font-size: 12px; }
+  .sp__list div { grid-template-columns: 1fr; gap: 0.3rem; }
+  .sp__value { text-align: left; }
+  .sp__interest { width: 100%; }
+}
+
+/* No celular as três abas ficam visíveis (quebram linha em vez de rolar escondidas) */
+@media (max-width: 767px) {
+  .sp__tiers { flex-wrap: wrap; overflow: visible; gap: 0 22px; }
+  .tab { padding: 14px 0; min-height: 44px; }
+}
+@media (max-width: 767px) {
+  /* abas empilhadas não ficam presas sob o cabeçalho: o painel do projeto ganha a tela inteira */
+  .sp__selector { position: static; }
+}
+
+/* ═════ Narrativa guiada pelo scroll (desktop com movimento; classe aplicada pelo JS) ═════ */
+:root { --tabs-h: 61px; }
+.sp-story .sp__track { position: relative; height: 240vh; height: 240svh; }
+.sp-story .sp__stage {
+  position: sticky; top: calc(var(--header-h) + var(--tabs-h));
+  height: calc(100vh - var(--header-h) - var(--tabs-h)); height: calc(100svh - var(--header-h) - var(--tabs-h));
+}
+.sp-story .sp__item { position: absolute; inset: 0; padding: 0; align-items: center; background: inherit; }
+.sp-story .sp__fig { max-height: calc(100svh - var(--header-h) - var(--tabs-h) - 10vh); }
+.sp-story .sp__name { font-size: clamp(44px, min(5.6vw, 10vh), 100px); }
+.sp-story .sp__list { margin-top: 1.6rem; }
+.sp-story .sp__list div { padding: 0.8rem 0; }
+.sp-story .sp__interest { margin-top: 1.6rem; }

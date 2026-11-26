@@ -1,0 +1,158 @@
+/* Sistema visual do site de referência (quattroprojetos.com.br/viva-flona-ipanema): tokens, tipografia, cabeçalho e indicador de scroll. */
+:root {
+  --verde: #18352b;
+  --verde-2: #385447;
+  --areia: #ede5d7;
+  --marfim: #f7f3ea;
+  --terracota: #b66b42;
+  --bronze: #ae8860;
+  --grafite: #202722;
+  /* mesma terracota, ajustada só onde há texto, para contraste AA */
+  --terracota-btn: #a35a33;    /* fundo de botão com texto branco: 5,2:1 */
+  --terracota-claro: #d08a60;  /* texto sobre grafite/verde: 5,5:1 e 4,7:1 */
+  --terracota-escuro: #8c4a28; /* texto sobre areia/marfim: 5,4:1 */
+  --branco: #ffffff;
+
+  --font-title: 'Manrope Variable', system-ui, sans-serif;
+  --font-text: 'Inter Variable', system-ui, sans-serif;
+  --pad: clamp(20px, 5vw, 88px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { background: var(--grafite); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  font-family: var(--font-text);
+  font-size: clamp(16px, 0.9vw + 0.6rem, 19px);
+  line-height: 1.65;
+  color: var(--grafite);
+  background: var(--grafite);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--terracota); outline-offset: 3px; }
+
+/* Tipografia */
+.t-hero { font: 300 clamp(40px, min(7.2vw, 12.5vh), 112px) / 1.02 var(--font-title); letter-spacing: -0.035em; }
+.t-chapter { font: 300 clamp(30px, min(5.2vw, 9vh), 78px) / 1.05 var(--font-title); letter-spacing: -0.03em; }
+.t-sub { font: 400 clamp(24px, min(2.8vw, 5.5vh), 40px) / 1.15 var(--font-title); letter-spacing: -0.02em; }
+.t-lead { font: 300 clamp(24px, min(3.3vw, 6vh), 50px) / 1.18 var(--font-title); letter-spacing: -0.02em; }
+.kicker {
+  font: 600 12px / 1 var(--font-title);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--terracota-claro);
+  display: block;
+  margin-bottom: 1.6rem;
+}
+.caption { font: 500 12.5px / 1.5 var(--font-title); letter-spacing: 0.04em; opacity: 0.75; }
+.body-text { max-width: 36ch; font-size: clamp(16px, 1.25vw, 20px); }
+
+/* Palco fixo (sticky) usado nas cenas controladas por scroll — sem pin do GSAP */
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+.cover { width: 100%; height: 100%; object-fit: cover; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Cabeçalho — camada própria (pseudo-elemento) com fundo translúcido + blur, adaptada ao tom da seção */
+:root { --header-h: 56px; }
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--pad);
+  color: var(--marfim);
+  --hbg: rgba(16, 28, 22, 0.78);
+  transition: color 0.4s ease;
+}
+.header[data-tone='light'] {
+  color: var(--grafite);
+  --hbg: rgba(247, 243, 234, 0.82);
+}
+/* Seção A paisagem (janela): fundo preto, igual ao da cena */
+.header[data-tone='black'] {
+  --hbg: rgba(1, 1, 1, 0.94);
+}
+.header::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--hbg);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15);
+  transition: background-color 0.4s ease, opacity 0.4s ease;
+}
+/* Sobre o hero (topo da página) o fundo some e entra um degradê leve para legibilidade */
+.header[data-top='true']::before {
+  background: linear-gradient(rgba(10, 18, 14, 0.5), rgba(10, 18, 14, 0));
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.header__brand { display: flex; align-items: center; }
+.header__brand img { display: block; height: calc(var(--header-h) * 0.8); width: auto; }
+@media (max-width: 767px) {
+  :root { --header-h: 52px; }
+}
+
+/* Indicador lateral de capítulos: navegação clicável (7 capítulos), no padrão de traços da referência */
+.vsp {
+  position: fixed; z-index: 90; right: 20px;
+  top: calc(var(--header-h) + (100vh - var(--header-h)) * 0.3); top: calc(var(--header-h) + (100svh - var(--header-h)) * 0.3);
+  --vsp-idle: rgba(247, 243, 234, 0.5); --vsp-on: var(--terracota); --vsp-text: var(--marfim); --vsp-bg: rgba(16, 28, 22, 0.86);
+}
+:root[data-tone='light'] .vsp { --vsp-idle: rgba(32, 39, 34, 0.45); --vsp-text: var(--grafite); --vsp-bg: rgba(247, 243, 234, 0.92); }
+.vsp ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.vsp__item { position: relative; display: flex; align-items: center; justify-content: flex-end; width: 44px; height: 32px; }
+.vsp__bar {
+  display: block; width: 34px; height: 2px; border-radius: 1px; background: var(--vsp-idle);
+  transform: scaleX(0.35); transform-origin: right center;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s ease;
+}
+.vsp__item:hover .vsp__bar, .vsp__item:focus-visible .vsp__bar { transform: scaleX(0.7); background: var(--vsp-text); }
+.vsp__item[data-on='true'] .vsp__bar { transform: scaleX(1); background: var(--vsp-on); }
+.vsp__label {
+  position: absolute; right: 52px; top: 50%; white-space: nowrap; pointer-events: none;
+  padding: 7px 12px; border-radius: 16px; background: var(--vsp-bg); color: var(--vsp-text);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font: 600 11px / 1 var(--font-title); letter-spacing: 0.16em; text-transform: uppercase;
+  opacity: 0; transform: translate(6px, -50%); transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.vsp__label b { color: var(--terracota-claro); font-weight: 700; margin-right: 0.3em; }
+:root[data-tone='light'] .vsp__label b { color: var(--terracota-escuro); }
+.vsp__item:hover .vsp__label, .vsp__item:focus-visible .vsp__label { opacity: 1; transform: translate(0, -50%); }
+.vsp__item:focus-visible { outline: none; }
+.vsp__item:focus-visible .vsp__bar { outline: 2px solid var(--terracota); outline-offset: 4px; }
+/* Celular: alvos estreitos atrapalham a leitura e o toque — o indicador sai. */
+@media (max-width: 767px), (max-height: 420px) { .vsp { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vsp__bar, .vsp__label { transition: none; } }
+
+/* ═════ Acréscimos do Projeto 02 ═════ */
+.skip { position: absolute; left: 16px; top: -100px; z-index: 200; padding: 10px 16px; border-radius: 16px; background: var(--terracota-btn); color: var(--branco); font: 700 12px / 1 var(--font-title); letter-spacing: 0.18em; text-transform: uppercase; }
+.skip:focus { top: 12px; }
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
+::selection { background: var(--terracota); color: var(--branco); }
+
+/* Botões no padrão da referência: caixa alta espaçada, cantos de 16px */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: 16px; text-align: center;
+  font: 700 12px / 1.2 var(--font-title); letter-spacing: 0.18em; text-transform: uppercase; color: var(--branco);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.btn--solid { background: var(--terracota-btn); }
+.btn--solid:hover { background: var(--terracota-escuro); }
+[data-theme="light"] .kicker { color: var(--terracota-escuro); }
+.btn--ghost { border: 1px solid #fff; background: rgba(10, 18, 14, 0.35); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
+.btn--ghost:hover { background: rgba(247, 243, 234, 0.16); }
+
+.header__cta { min-height: 38px; padding: 0 18px; font-size: 11px; letter-spacing: 0.16em; }
+.header__brand img { height: calc(var(--header-h) * 0.78); }
+@media (max-width: 480px) {
+  .header__cta { padding: 0 12px; font-size: 10px; letter-spacing: 0.12em; }
+}
+
+/* Palavras para entradas progressivas (componente Words). A máscara acompanha a altura da linha,
+   com folga para acentos e descendentes. Sem JS, o texto fica visível normalmente. */
+.words { display: inline; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0 0.14em; margin: -0.12em 0 -0.14em; }
+.w__i { display: inline-block; }
