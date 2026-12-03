@@ -94,7 +94,7 @@ function Territorio() {
           <p className="body-text body-text--soft">Também abriga atividades de pesquisa e visitação pública.</p>
           <dl className="facts">
             <div><dt>120 km</dt><dd>da capital paulista</dd></div>
-            <div><dt>Iperó e Araçoiaba da Serra</dt><dd>São Paulo</dd></div>
+            <div><dt>Iperó, Araçoiaba da Serra e Capela do Alto</dt><dd>São Paulo</dd></div>
             <div><dt>ICMBio</dt><dd>gestão da Floresta Nacional</dd></div>
           </dl>
         </div>
@@ -102,9 +102,9 @@ function Territorio() {
           <figure className="berco__photo">
             <div className="berco__frame">
               <img src={asset("mapa-localizacao-1338.webp")} loading="lazy" decoding="async" width="1338" height="753"
-                   alt="Mapa: a Floresta Nacional de Ipanema fica entre Iperó e Araçoiaba da Serra, a oeste de Sorocaba, ligada à capital paulista por rodovia" />
+                   alt="Mapa: a Floresta Nacional de Ipanema fica em Iperó, Araçoiaba da Serra e Capela do Alto, a oeste de Sorocaba, ligada à capital paulista por rodovia" />
             </div>
-            <figcaption className="caption">Entre Iperó e Araçoiaba da Serra (SP), a cerca de 120 km da capital paulista</figcaption>
+            <figcaption className="caption">Em Iperó, Araçoiaba da Serra e Capela do Alto (SP), a cerca de 120 km da capital paulista</figcaption>
           </figure>
         </div>
       </div>

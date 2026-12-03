@@ -121,7 +121,7 @@ export default function ProjectsSection({ onInterest }) {
         <Kicker n="04" label="Três projetos para patrocinar" />
         <h2 id="projetos-titulo" className="t-chapter"><Words text="Escolha o projeto." /></h2>
         <p className="body-text">
-          Três edifícios, três vocações. Cada projeto é independente e pode receber patrocínio pela Lei Rouanet.
+          Três edifícios, três vocações. Cada projeto é independente e pode receber patrocínio pela Lei Rouanet ou aporte direto de recursos.
         </p>
       </header>
 
@@ -148,7 +148,7 @@ export default function ProjectsSection({ onInterest }) {
                   <dl className="sp__list sp__reveal">
                     <div><dt className="sp__label">PRONAC</dt><dd className="sp__value tnum">{p.pronac}</dd></div>
                     <div><dt className="sp__label">Investimento total previsto</dt><dd className="sp__value sp__value--num tnum">{formatBRL(p.investment)}</dd></div>
-                    <div><dt className="sp__label">Mecanismo</dt><dd className="sp__value">Lei Rouanet</dd></div>
+                    <div><dt className="sp__label">Mecanismo</dt><dd className="sp__value">Lei Rouanet ou Aporte Direto de Recursos</dd></div>
                   </dl>
                   <button type="button" className="btn btn--solid sp__interest sp__reveal" onClick={() => onInterest(p.id)}>
                     Tenho interesse neste projeto<span className="sr-only">: {p.name}</span>

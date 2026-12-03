@@ -7,6 +7,8 @@ export const contact = {
   whatsappDisplay: "+55 11 91313-6125",
   whatsappBase: "https://wa.me/5511913136125",
   email: "vivaflonaipanema@quattroprojetos.com.br",
+  instagramHandle: "@vivaflonaipanema",
+  instagramUrl: "https://www.instagram.com/vivaflonaipanema/",
   emailSubject: "Patrocínio — VIVA FLONA IPANEMA",
 };
 

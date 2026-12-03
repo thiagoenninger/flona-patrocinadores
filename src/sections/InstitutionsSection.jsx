@@ -4,8 +4,8 @@ import Kicker from "../components/Kicker";
 import Words from "../components/Words";
 
 const CHAIN = [
-  { n: "01", role: "Iniciativa", logo: { f: "logo-icmbio-branco.webp", w: 336, h: 175, alt: "ICMBio, Instituto Chico Mendes, MMA" },
-    text: <>O ICMBio, que faz a gestão da Floresta Nacional de Ipanema, selecionou o Instituto Cultural Quattro <b>por meio de edital</b>.</> },
+  { n: "01", role: "Iniciativa", logo: { f: "logo-icmbio-vertical-branco.webp", w: 427, h: 500, tall: true, alt: "ICMBio, Instituto Chico Mendes, MMA" },
+    text: <>O ICMBio, que faz a gestão da Floresta Nacional de Ipanema, selecionou o Instituto Cultural Quattro <b>por meio do Acordo de Cooperação 68/2026</b>.</> },
   { n: "02", role: "Realização e proponente", logo: { f: "logo-quattro-branco.webp", w: 505, h: 197, alt: "Instituto Cultural Quattro" },
     text: <>Por meio de um <b>Acordo de Cooperação Técnica</b>, o Instituto Cultural Quattro desenvolve os projetos e, como proponente, estrutura as ações, capta recursos e conduz a execução.</> },
   { n: "03", role: "Incentivo fiscal", logo: { f: "logo-lei-rouanet-branco.webp", w: 571, h: 158, alt: "Lei Rouanet" },
@@ -48,7 +48,7 @@ export default function InstitutionsSection() {
               <li className="step" key={s.n}>
                 <span className="step__n">{s.n}</span>
                 <h3 className="t-sub step__t">{s.role}</h3>
-                <img className="step__logo" src={asset(s.logo.f)} width={s.logo.w} height={s.logo.h} alt={s.logo.alt} loading="lazy" decoding="async" />
+                <img className={s.logo.tall ? "step__logo step__logo--tall" : "step__logo"} src={asset(s.logo.f)} width={s.logo.w} height={s.logo.h} alt={s.logo.alt} loading="lazy" decoding="async" />
                 <p>{s.text}</p>
               </li>
             ))}

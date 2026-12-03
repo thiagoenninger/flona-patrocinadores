@@ -42,13 +42,12 @@ export default function ClosingSection({ selected }) {
         </div>
         <div className="fim__wash" aria-hidden="true" />
         <div className="fim__content">
-          <h2 id="patrocinio-titulo" className="t-hero fim__title" tabIndex={-1} aria-label="Seja uma empresa patrocinadora.">
-            <span className="fim__line" aria-hidden="true"><span>Seja uma empresa</span></span>
-            <span className="fim__line" aria-hidden="true"><span>patrocinadora.</span></span>
+          <h2 id="patrocinio-titulo" className="t-hero fim__title" tabIndex={-1} aria-label="Apoie o Viva Flona Ipanema">
+            <span className="fim__line" aria-hidden="true"><span>Apoie o <b>Viva Flona Ipanema</b></span></span>
           </h2>
           <div className="fim__text">
-            <p className="fim__kick">Toda revitalização começa com um primeiro passo.</p>
-            <p>Solicite a proposta e conheça as cotas e contrapartidas de cada projeto.</p>
+            <p className="fim__kick">Pessoas físicas e empresas podem contribuir para o restauro dos edifícios históricos e para a realização de atividades culturais gratuitas.</p>
+            <p>Entre em contato para conhecer os projetos e as formas de apoio, pela Lei Rouanet ou com aporte direto de recursos.</p>
           </div>
 
           <div className="fim__cta">
@@ -63,6 +62,12 @@ export default function ClosingSection({ selected }) {
               <p><b>{contact.name}</b> · {contact.organization}</p>
               <p>WhatsApp <a href={whatsappUrl(selected)} target="_blank" rel="noopener noreferrer">{contact.whatsappDisplay}</a></p>
               <p>E-mail <a href={mailtoUrl(selected)}>{contact.email}</a></p>
+              <p>
+                <a className="fim__social" href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  <img src={asset("icon-instagram.svg")} width="18" height="18" alt="Instagram" />
+                  {contact.instagramHandle}<span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              </p>
             </address>
           </div>
         </div>

@@ -178,6 +178,8 @@
 .inst { background: var(--grafite); color: var(--marfim); padding: 16vh var(--pad) 12vh; }
 .inst .partida__head .t-chapter { margin-bottom: 1.4rem; font-size: clamp(34px, 4.6vw, 70px); }
 .step__logo { display: block; height: 52px; width: auto; margin: 0.4rem 0 1.2rem; }
+/* marca em composição vertical precisa de mais altura para o texto ficar legível */
+.step__logo--tall { height: 140px; }
 .inst .step__t { font-size: clamp(26px, 2.8vw, 44px); }
 .inst .step b { color: var(--marfim); font-weight: 600; }
 .inst__gov { margin-top: 12vh; padding-top: 4vh; border-top: 1px solid rgba(247, 243, 234, 0.16); display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem clamp(28px, 4vw, 64px); }
@@ -214,6 +216,8 @@
 .fim__text { display: grid; gap: 0.3rem; }
 .fim__kick { font: 400 clamp(19px, min(1.9vw, 3.4vh), 28px) / 1.25 var(--font-title); letter-spacing: -0.01em; }
 .fim__text p:not(.fim__kick) { font-size: clamp(15px, 1.1vw, 18px); opacity: 0.85; }
+/* nome do programa em destaque */
+.fim__title b, .spi__sub b { font-weight: 700; }
 .fim__cta { margin-top: 1.6rem; }
 /* Foco dentro do convite: título, texto e ações sempre visíveis juntos (nunca só uma parte) */
 .fim__cta:focus-within,
@@ -223,6 +227,7 @@
 .fim__actions { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 10px; }
 .fim__contact { margin-top: 1.6rem; font-style: normal; display: grid; gap: 0.7rem; font-size: 14.5px; line-height: 1.5; }
 .fim__contact a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-left: 0.3em; }
+.fim__contact a.fim__social { display: inline-flex; align-items: center; gap: 0.5em; margin-left: 0; }
 
 @media (max-width: 1100px) {
   .imp__grid { grid-template-columns: 1fr; }
@@ -258,3 +263,6 @@
 @media (max-width: 767px) {
   .mem__copy { top: calc(var(--header-h) + 5vh); }
 }
+
+/* convite final: título sempre em uma linha, em qualquer largura */
+.fim .fim__title { width: max-content; white-space: nowrap; font-size: clamp(20px, min(6.4vw, 9vh), 76px); }

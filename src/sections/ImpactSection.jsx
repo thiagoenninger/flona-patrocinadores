@@ -47,10 +47,11 @@ function Convite() {
         <div className="spi__shade" aria-hidden="true" />
         <div className="spi__content">
           <Kicker n="05" label="O impacto do patrocínio" className="spi__kicker" />
-          <h2 id="impacto-titulo" className="spi__title t-hero"><Words text="Sua empresa pode fazer parte dessa transformação." /></h2>
+          <h2 id="impacto-titulo" className="spi__title t-hero"><Words text="Faça parte dessa transformação." /></h2>
           <p className="spi__sub t-sub">
-            Patrocinar o VIVA FLONA IPANEMA é investir, pela Lei Rouanet, em patrimônio de relevância nacional e em
-            cultura de acesso gratuito.
+            Pessoas físicas e empresas podem apoiar o <b>Viva Flona Ipanema</b> por meio da Lei Rouanet ou com aporte
+            direto de recursos, contribuindo para o restauro de edifícios históricos e para a realização de atividades
+            culturais gratuitas.
           </p>
         </div>
       </div>
